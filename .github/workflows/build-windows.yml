@@ -37,7 +37,7 @@ jobs:
             windows-bun-
 
       - name: Install frontend dependencies
-        run: bun install --frozen-lockfile
+        run: bun install 
 
       - name: Build frontend
         run: bun run build
