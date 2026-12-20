@@ -89,12 +89,12 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
               >
                 {imageErrors.has(index) ? (
                   <div className="w-full h-full bg-muted flex items-center justify-center">
-                    <span className="text-xs text-muted-foreground">Error</span>
+                    <span className="text-xs text-muted-foreground">错误</span>
                   </div>
                 ) : (
                   <img
                     src={getImageSrc(imagePath)}
-                    alt={`Preview ${index + 1}`}
+                    alt={`预览 ${index + 1}`}
                     className="w-full h-full object-cover"
                     onError={() => handleImageError(index)}
                   />
@@ -137,12 +137,12 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({
         onOpenChange={(open) => !open && setSelectedImageIndex(null)}
       >
         <DialogContent className="max-w-4xl max-h-[90vh] p-0">
-          <DialogTitle className="sr-only">Image Preview</DialogTitle>
+          <DialogTitle className="sr-only">图片预览</DialogTitle>
           {selectedImageIndex !== null && (
             <div className="relative w-full h-full flex items-center justify-center p-4">
               <img
                 src={getImageSrc(displayImages[selectedImageIndex])}
-                alt={`Full preview ${selectedImageIndex + 1}`}
+                alt={`完整预览 ${selectedImageIndex + 1}`}
                 className="max-w-full max-h-full object-contain"
                 onError={() => handleImageError(selectedImageIndex)}
               />

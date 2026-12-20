@@ -76,7 +76,7 @@ const agentStore: StateCreator<
         });
       } catch (error) {
         set({
-          error: error instanceof Error ? error.message : 'Failed to fetch agent runs',
+          error: error instanceof Error ? error.message : '获取智能体运行记录失败',
           isLoadingRuns: false
         });
       }
@@ -97,7 +97,7 @@ const agentStore: StateCreator<
         }));
       } catch (error) {
         set({
-          error: error instanceof Error ? error.message : 'Failed to fetch session output',
+          error: error instanceof Error ? error.message : '获取会话输出失败',
           isLoadingOutput: false
         });
       }
@@ -120,7 +120,7 @@ const agentStore: StateCreator<
         return run;
       } catch (error) {
         set({
-          error: error instanceof Error ? error.message : 'Failed to create agent run'
+          error: error instanceof Error ? error.message : '创建智能体运行失败'
         });
         throw error;
       }
@@ -142,7 +142,7 @@ const agentStore: StateCreator<
         }));
       } catch (error) {
         set({
-          error: error instanceof Error ? error.message : 'Failed to cancel agent run'
+          error: error instanceof Error ? error.message : '取消智能体运行失败'
         });
         throw error;
       }
@@ -172,7 +172,7 @@ const agentStore: StateCreator<
         }));
       } catch (error) {
         set({
-          error: error instanceof Error ? error.message : 'Failed to delete agent run'
+          error: error instanceof Error ? error.message : '删除智能体运行失败'
         });
         throw error;
       }

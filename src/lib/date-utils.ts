@@ -17,7 +17,7 @@ export function formatUnixTimestamp(timestamp: number): string {
   
   // If it's yesterday
   if (isYesterday(date)) {
-    return `Yesterday, ${formatTime(date)}`;
+    return `昨天 ${formatTime(date)}`;
   }
   
   // If it's within the last week, show day of week
@@ -27,14 +27,14 @@ export function formatUnixTimestamp(timestamp: number): string {
   
   // If it's this year, don't show year
   if (date.getFullYear() === now.getFullYear()) {
-    return date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric' 
+    return date.toLocaleDateString('zh-CN', {
+      month: 'short',
+      day: 'numeric'
     });
   }
-  
+
   // Otherwise show full date
-  return date.toLocaleDateString('en-US', { 
+  return date.toLocaleDateString('zh-CN', {
     month: 'short', 
     day: 'numeric',
     year: 'numeric'
@@ -77,10 +77,10 @@ export function getFirstLine(text: string): string {
 
 // Helper functions
 function formatTime(date: Date): string {
-  return date.toLocaleTimeString('en-US', { 
-    hour: 'numeric', 
+  return date.toLocaleTimeString('zh-CN', {
+    hour: 'numeric',
     minute: '2-digit',
-    hour12: true 
+    hour12: false
   });
 }
 
@@ -102,7 +102,7 @@ function isWithinWeek(date: Date): boolean {
 }
 
 function getDayName(date: Date): string {
-  return date.toLocaleDateString('en-US', { weekday: 'long' });
+  return date.toLocaleDateString('zh-CN', { weekday: 'long' });
 }
 
 /**
@@ -127,26 +127,26 @@ export function formatTimeAgo(timestamp: number): string {
   const years = Math.floor(days / 365);
   
   if (years > 0) {
-    return years === 1 ? '1 year ago' : `${years} years ago`;
+    return `${years} 年前`;
   }
   if (months > 0) {
-    return months === 1 ? '1 month ago' : `${months} months ago`;
+    return `${months} 个月前`;
   }
   if (weeks > 0) {
-    return weeks === 1 ? '1 week ago' : `${weeks} weeks ago`;
+    return `${weeks} 周前`;
   }
   if (days > 0) {
-    return days === 1 ? '1 day ago' : `${days} days ago`;
+    return `${days} 天前`;
   }
   if (hours > 0) {
-    return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+    return `${hours} 小时前`;
   }
   if (minutes > 0) {
-    return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+    return `${minutes} 分钟前`;
   }
   if (seconds > 0) {
-    return seconds === 1 ? '1 second ago' : `${seconds} seconds ago`;
+    return `${seconds} 秒前`;
   }
-  
-  return 'just now';
+
+  return '刚刚';
 } 

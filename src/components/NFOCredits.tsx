@@ -85,25 +85,25 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
   // Credits content
   const creditsContent = [
     { type: "header", text: "opcode v0.2.1" },
-    { type: "subheader", text: "[ A STRATEGIC PROJECT BY ASTERISK ]" },
+    { type: "subheader", text: "[ ASTERISK 出品的战略级项目 ]" },
     { type: "spacer" },
-    { type: "section", title: "━━━ CREDITS ━━━" },
-    { type: "credit", role: "POWERED BY", name: "Anthropic Claude 4" },
-    { type: "credit", role: "CLAUDE CODE", name: "The Ultimate Coding Assistant" },
-    { type: "credit", role: "MCP PROTOCOL", name: "Model Context Protocol" },
+    { type: "section", title: "━━━ 制作名单 ━━━" },
+    { type: "credit", role: "驱动技术", name: "Anthropic Claude 4" },
+    { type: "credit", role: "CLAUDE CODE", name: "终极编程助手" },
+    { type: "credit", role: "MCP 协议", name: "Model Context Protocol" },
     { type: "spacer" },
-    { type: "section", title: "━━━ DEPENDENCIES ━━━" },
-    { type: "credit", role: "RUNTIME", name: "Tauri Framework" },
-    { type: "credit", role: "UI FRAMEWORK", name: "React + TypeScript" },
-    { type: "credit", role: "STYLING", name: "Tailwind CSS + shadcn/ui" },
-    { type: "credit", role: "ANIMATIONS", name: "Framer Motion" },
-    { type: "credit", role: "BUILD TOOL", name: "Vite" },
-    { type: "credit", role: "PACKAGE MANAGER", name: "Bun" },
+    { type: "section", title: "━━━ 依赖项目 ━━━" },
+    { type: "credit", role: "运行时", name: "Tauri 框架" },
+    { type: "credit", role: "UI 框架", name: "React + TypeScript" },
+    { type: "credit", role: "样式方案", name: "Tailwind CSS + shadcn/ui" },
+    { type: "credit", role: "动画", name: "Framer Motion" },
+    { type: "credit", role: "构建工具", name: "Vite" },
+    { type: "credit", role: "包管理器", name: "Bun" },
     { type: "spacer" },
-    { type: "section", title: "━━━ SPECIAL THANKS ━━━" },
-    { type: "text", content: "To the open source community" },
-    { type: "text", content: "To all the beta testers" },
-    { type: "text", content: "To everyone who believed in this project" },
+    { type: "section", title: "━━━ 特别致谢 ━━━" },
+    { type: "text", content: "致开源社区" },
+    { type: "text", content: "致所有参与测试的朋友" },
+    { type: "text", content: "致每一位相信这个项目的人" },
     { type: "spacer" },
     { type: "ascii", content: `
      ▄▄▄· .▄▄ · ▄▄▄▄▄▄▄▄ .▄▄▄  ▪  .▄▄ · ▄ •▄ 
@@ -113,8 +113,8 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
      ▀  ▀  ▀▀▀▀  ▀▀▀  ▀▀▀ .▀  ▀▀▀▀ ▀▀▀▀ ·▀  ▀
     ` },
     { type: "spacer" },
-    { type: "text", content: "Remember: Sharing is caring!" },
-    { type: "text", content: "Support the developers!" },
+    { type: "text", content: "记住：分享就是关爱！" },
+    { type: "text", content: "请支持开发者！" },
     { type: "spacer" },
     { type: "spacer" },
     { type: "spacer" },
@@ -159,10 +159,10 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                     await openUrl("https://github.com/getAsterisk/opcode/issues/new");
                   }}
                   className="flex items-center gap-1 h-auto px-2 py-1"
-                  title="File a bug"
+                  title="报告问题"
                 >
                   <Github className="h-3 w-3" />
-                  <span className="text-xs">File a bug</span>
+                  <span className="text-xs">报告问题</span>
                 </Button>
                 <Button
                   variant="ghost"
@@ -207,7 +207,7 @@ export const NFOCredits: React.FC<NFOCreditsProps> = ({ onClose }) => {
                   />
                 </button>
                 <div className="text-muted-foreground text-sm font-mono mt-2 tracking-wider">
-                  A strategic project by Asterisk
+                  Asterisk 出品的战略级项目
                 </div>
               </div>
               

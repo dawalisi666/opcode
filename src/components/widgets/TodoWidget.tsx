@@ -25,7 +25,7 @@ export const TodoWidget: React.FC<TodoWidgetProps> = ({ todos, result: _result }
     <div className="space-y-2">
       <div className="flex items-center gap-2 mb-3">
         <FileEdit className="h-4 w-4 text-primary" />
-        <span className="text-sm font-medium">Todo List</span>
+        <span className="text-sm font-medium">待办列表</span>
       </div>
       <div className="space-y-2">
         {todos.map((todo, idx) => (

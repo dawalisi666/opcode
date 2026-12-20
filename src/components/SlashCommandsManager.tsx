@@ -49,25 +49,25 @@ interface CommandForm {
 const EXAMPLE_COMMANDS = [
   {
     name: "review",
-    description: "Review code for best practices",
+    description: "审查代码是否符合最佳实践",
     content: "Review the following code for best practices, potential issues, and improvements:\n\n@$ARGUMENTS",
     allowedTools: ["Read", "Grep"]
   },
   {
     name: "explain",
-    description: "Explain how something works",
+    description: "解释某事物的工作原理",
     content: "Explain how $ARGUMENTS works in detail, including its purpose, implementation, and usage examples.",
     allowedTools: ["Read", "Grep", "WebSearch"]
   },
   {
     name: "fix-issue",
-    description: "Fix a specific issue",
+    description: "修复特定问题",
     content: "Fix issue #$ARGUMENTS following our coding standards and best practices.",
     allowedTools: ["Read", "Edit", "MultiEdit", "Write"]
   },
   {
     name: "test",
-    description: "Write tests for code",
+    description: "为代码编写测试",
     content: "Write comprehensive tests for:\n\n@$ARGUMENTS\n\nInclude unit tests, edge cases, and integration tests where appropriate.",
     allowedTools: ["Read", "Write", "Edit"]
   }
@@ -133,7 +133,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
       setCommands(loadedCommands);
     } catch (err) {
       console.error("Failed to load slash commands:", err);
-      setError("Failed to load commands");
+      setError("加载命令失败");
     } finally {
       setLoading(false);
     }
@@ -190,7 +190,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
       await loadCommands();
     } catch (err) {
       console.error("Failed to save command:", err);
-      setError(err instanceof Error ? err.message : "Failed to save command");
+      setError(err instanceof Error ? err.message : "保存命令失败");
     } finally {
       setSaving(false);
     }
@@ -213,7 +213,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
       await loadCommands();
     } catch (err) {
       console.error("Failed to delete command:", err);
-      const errorMessage = err instanceof Error ? err.message : "Failed to delete command";
+      const errorMessage = err instanceof Error ? err.message : "删除命令失败";
       setError(errorMessage);
     } finally {
       setDeleting(false);
@@ -289,9 +289,9 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
 
   // Group commands by namespace and scope
   const groupedCommands = filteredCommands.reduce((acc, cmd) => {
-    const key = cmd.namespace 
-      ? `${cmd.namespace} (${cmd.scope})` 
-      : `${cmd.scope === 'project' ? 'Project' : 'User'} Commands`;
+    const key = cmd.namespace
+      ? `${cmd.namespace} (${cmd.scope})`
+      : cmd.scope === 'project' ? '项目命令' : '用户命令';
     if (!acc[key]) {
       acc[key] = [];
     }
@@ -305,17 +305,17 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">
-            {scopeFilter === 'project' ? 'Project Slash Commands' : 'Slash Commands'}
+            {scopeFilter === 'project' ? '项目斜杠命令' : '斜杠命令'}
           </h3>
           <p className="text-sm text-muted-foreground mt-1">
-            {scopeFilter === 'project' 
-              ? 'Create custom commands for this project' 
-              : 'Create custom commands to streamline your workflow'}
+            {scopeFilter === 'project'
+              ? '为此项目创建自定义命令'
+              : '创建自定义命令以简化你的工作流'}
           </p>
         </div>
         <Button onClick={handleCreateNew} size="sm" className="gap-2">
           <Plus className="h-4 w-4" />
-          New Command
+          新建命令
         </Button>
       </div>
 
@@ -325,7 +325,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search commands..."
+              placeholder="搜索命令..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9"
@@ -338,9 +338,9 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Commands</SelectItem>
-              <SelectItem value="project">Project</SelectItem>
-              <SelectItem value="user">User</SelectItem>
+              <SelectItem value="all">全部命令</SelectItem>
+              <SelectItem value="project">项目</SelectItem>
+              <SelectItem value="user">用户</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -364,17 +364,17 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
           <div className="text-center">
             <Command className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <p className="text-sm text-muted-foreground">
-              {searchQuery 
-                ? "No commands found" 
-                : scopeFilter === 'project' 
-                  ? "No project commands created yet" 
-                  : "No commands created yet"}
+              {searchQuery
+                ? "未找到命令"
+                : scopeFilter === 'project'
+                  ? "尚未创建项目命令"
+                  : "尚未创建命令"}
             </p>
             {!searchQuery && (
               <Button onClick={handleCreateNew} variant="outline" size="sm" className="mt-4">
-                {scopeFilter === 'project' 
-                  ? "Create your first project command" 
-                  : "Create your first command"}
+                {scopeFilter === 'project'
+                  ? "创建第一个项目命令"
+                  : "创建第一个命令"}
               </Button>
             )}
           </div>
@@ -407,7 +407,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                               </code>
                               {command.accepts_arguments && (
                                 <Badge variant="secondary" className="text-xs">
-                                  Arguments
+                                  参数
                                 </Badge>
                               )}
                             </div>
@@ -421,7 +421,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                             <div className="flex items-center gap-4 text-xs">
                               {command.allowed_tools.length > 0 && (
                                 <span className="text-muted-foreground">
-                                  {command.allowed_tools.length} tool{command.allowed_tools.length === 1 ? '' : 's'}
+                                  {command.allowed_tools.length} 个工具
                                 </span>
                               )}
                               
@@ -433,7 +433,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                               
                               {command.has_file_references && (
                                 <Badge variant="outline" className="text-xs">
-                                  Files
+                                  文件
                                 </Badge>
                               )}
                               
@@ -444,12 +444,12 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                                 {isExpanded ? (
                                   <>
                                     <ChevronDown className="h-3 w-3" />
-                                    Hide content
+                                    隐藏内容
                                   </>
                                 ) : (
                                   <>
                                     <ChevronRight className="h-3 w-3" />
-                                    Show content
+                                    显示内容
                                   </>
                                 )}
                               </button>
@@ -508,14 +508,14 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              {editingCommand ? "Edit Command" : "Create New Command"}
+              {editingCommand ? "编辑命令" : "新建命令"}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             {/* Scope */}
             <div className="space-y-2">
-              <Label>Scope</Label>
+              <Label>作用域</Label>
               <Select 
                 value={commandForm.scope} 
                 onValueChange={(value: 'project' | 'user') => setCommandForm(prev => ({ ...prev, scope: value }))}
@@ -529,7 +529,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                     <SelectItem value="user">
                       <div className="flex items-center gap-2">
                         <Globe className="h-4 w-4" />
-                        User (Global)
+                        用户 (全局)
                       </div>
                     </SelectItem>
                   )}
@@ -537,34 +537,34 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                     <SelectItem value="project" disabled={!projectPath}>
                       <div className="flex items-center gap-2">
                         <FolderOpen className="h-4 w-4" />
-                        Project
+                        项目
                       </div>
                     </SelectItem>
                   )}
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                {commandForm.scope === 'user' 
-                  ? "Available across all projects" 
-                  : "Only available in this project"}
+                {commandForm.scope === 'user'
+                  ? "在所有项目中可用"
+                  : "仅在此项目中可用"}
               </p>
             </div>
 
             {/* Name and Namespace */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Command Name*</Label>
+                <Label>命令名称*</Label>
                 <Input
-                  placeholder="e.g., review, fix-issue"
+                  placeholder="例如：review、fix-issue"
                   value={commandForm.name}
                   onChange={(e) => setCommandForm(prev => ({ ...prev, name: e.target.value }))}
                 />
               </div>
               
               <div className="space-y-2">
-                <Label>Namespace (Optional)</Label>
+                <Label>命名空间 (可选)</Label>
                 <Input
-                  placeholder="e.g., frontend, backend"
+                  placeholder="例如：frontend、backend"
                   value={commandForm.namespace}
                   onChange={(e) => setCommandForm(prev => ({ ...prev, namespace: e.target.value }))}
                 />
@@ -573,9 +573,9 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
 
             {/* Description */}
             <div className="space-y-2">
-              <Label>Description (Optional)</Label>
+              <Label>描述 (可选)</Label>
               <Input
-                placeholder="Brief description of what this command does"
+                placeholder="简要描述此命令的用途"
                 value={commandForm.description}
                 onChange={(e) => setCommandForm(prev => ({ ...prev, description: e.target.value }))}
               />
@@ -583,22 +583,22 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
 
             {/* Content */}
             <div className="space-y-2">
-              <Label>Command Content*</Label>
+              <Label>命令内容*</Label>
               <Textarea
-                placeholder="Enter the prompt content. Use $ARGUMENTS for dynamic values."
+                placeholder="输入提示词内容。使用 $ARGUMENTS 表示动态值。"
                 value={commandForm.content}
                 onChange={(e) => setCommandForm(prev => ({ ...prev, content: e.target.value }))}
                 className="min-h-[150px] font-mono text-sm"
               />
               <p className="text-xs text-muted-foreground">
-                Use <code>$ARGUMENTS</code> for user input, <code>@filename</code> for files, 
-                and <code>!`command`</code> for bash commands
+                使用 <code>$ARGUMENTS</code> 表示用户输入，<code>@filename</code> 表示文件，
+                <code>!`command`</code> 表示 bash 命令
               </p>
             </div>
 
             {/* Allowed Tools */}
             <div className="space-y-2">
-              <Label>Allowed Tools</Label>
+              <Label>允许的工具</Label>
               <div className="flex flex-wrap gap-2">
                 {COMMON_TOOL_MATCHERS.map((tool) => (
                   <Button
@@ -613,14 +613,14 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
                 ))}
               </div>
               <p className="text-xs text-muted-foreground">
-                Select which tools Claude can use with this command
+                选择 Claude 可在此命令中使用的工具
               </p>
             </div>
 
             {/* Examples */}
             {!editingCommand && (
               <div className="space-y-2">
-                <Label>Examples</Label>
+                <Label>示例</Label>
                 <div className="grid grid-cols-2 gap-2">
                   {EXAMPLE_COMMANDS.map((example) => (
                     <Button
@@ -641,13 +641,13 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
             {/* Preview */}
             {commandForm.name && (
               <div className="space-y-2">
-                <Label>Preview</Label>
+                <Label>预览</Label>
                 <div className="p-3 bg-muted rounded-md">
                   <code className="text-sm">
                     /
                     {commandForm.namespace && `${commandForm.namespace}:`}
                     {commandForm.name}
-                    {commandForm.content.includes('$ARGUMENTS') && ' [arguments]'}
+                    {commandForm.content.includes('$ARGUMENTS') && ' [参数]'}
                   </code>
                 </div>
               </div>
@@ -656,7 +656,7 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               onClick={handleSave}
@@ -665,12 +665,12 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
               {saving ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Saving...
+                  保存中...
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4 mr-2" />
-                  Save
+                  保存
                 </>
               )}
             </Button>
@@ -682,11 +682,11 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete Command</DialogTitle>
+            <DialogTitle>删除命令</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
-            <p>Are you sure you want to delete this command?</p>
+            <p>确定要删除此命令吗？</p>
             {commandToDelete && (
               <div className="p-3 bg-muted rounded-md">
                 <code className="text-sm font-mono">{commandToDelete.full_command}</code>
@@ -696,13 +696,13 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
               </div>
             )}
             <p className="text-sm text-muted-foreground">
-              This action cannot be undone. The command file will be permanently deleted.
+              此操作无法撤销。命令文件将被永久删除。
             </p>
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={cancelDelete} disabled={deleting}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="destructive"
@@ -712,12 +712,12 @@ export const SlashCommandsManager: React.FC<SlashCommandsManagerProps> = ({
               {deleting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Deleting...
+                  删除中...
                 </>
               ) : (
                 <>
                   <Trash2 className="h-4 w-4 mr-2" />
-                  Delete
+                  删除
                 </>
               )}
             </Button>

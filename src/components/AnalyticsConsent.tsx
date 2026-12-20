@@ -70,10 +70,10 @@ export const AnalyticsConsent: React.FC<AnalyticsConsentProps> = ({
               <div className="p-2 bg-purple-100 dark:bg-purple-900/20 rounded-lg">
                 <BarChart3 className="h-6 w-6 text-purple-600 dark:text-purple-400" />
               </div>
-              <DialogTitle className="text-2xl">Help Improve opcode</DialogTitle>
+              <DialogTitle className="text-2xl">帮助改进 opcode</DialogTitle>
             </div>
             <DialogDescription className="text-base mt-2">
-              We'd like to collect anonymous usage data to improve your experience.
+              我们希望收集匿名使用数据来改善你的体验。
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -84,12 +84,12 @@ export const AnalyticsConsent: React.FC<AnalyticsConsentProps> = ({
               <div className="flex gap-3">
                 <Check className="h-5 w-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-medium text-green-900 dark:text-green-100">What we collect:</p>
+                  <p className="font-medium text-green-900 dark:text-green-100">我们收集的内容：</p>
                   <ul className="text-sm text-green-800 dark:text-green-200 space-y-1">
-                    <li>• Feature usage (which tools and commands you use)</li>
-                    <li>• Performance metrics (app speed and reliability)</li>
-                    <li>• Error reports (to fix bugs and improve stability)</li>
-                    <li>• General usage patterns (session frequency and duration)</li>
+                    <li>• 功能使用情况（你使用了哪些工具和命令）</li>
+                    <li>• 性能指标（应用速度和可靠性）</li>
+                    <li>• 错误报告（用于修复缺陷并提升稳定性）</li>
+                    <li>• 总体使用模式（会话频率和时长）</li>
                   </ul>
                 </div>
               </div>
@@ -99,13 +99,13 @@ export const AnalyticsConsent: React.FC<AnalyticsConsentProps> = ({
               <div className="flex gap-3">
                 <Shield className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-medium text-blue-900 dark:text-blue-100">Your privacy is protected:</p>
+                  <p className="font-medium text-blue-900 dark:text-blue-100">你的隐私受到保护：</p>
                   <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1">
-                    <li>• No personal information is collected</li>
-                    <li>• No file contents, paths, or project names</li>
-                    <li>• No API keys or sensitive data</li>
-                    <li>• Completely anonymous with random IDs</li>
-                    <li>• You can opt-out anytime in Settings</li>
+                    <li>• 不收集任何个人信息</li>
+                    <li>• 不收集文件内容、路径或项目名称</li>
+                    <li>• 不收集 API 密钥或敏感数据</li>
+                    <li>• 通过随机 ID 完全匿名</li>
+                    <li>• 可随时在设置中选择退出</li>
                   </ul>
                 </div>
               </div>
@@ -116,8 +116,7 @@ export const AnalyticsConsent: React.FC<AnalyticsConsentProps> = ({
             <div className="flex gap-2 items-start">
               <Info className="h-4 w-4 text-gray-500 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                This data helps us understand which features are most valuable, identify performance 
-                issues, and prioritize improvements. Your choice won't affect any functionality.
+                这些数据帮助我们了解哪些功能最有价值、发现性能问题并确定改进优先级。你的选择不会影响任何功能。
               </p>
             </div>
           </div>
@@ -129,13 +128,13 @@ export const AnalyticsConsent: React.FC<AnalyticsConsentProps> = ({
             variant="outline"
             className="flex-1"
           >
-            No Thanks
+            暂不需要
           </Button>
           <Button
             onClick={handleAccept}
             className="flex-1 bg-purple-600 hover:bg-purple-700 text-white"
           >
-            Allow Analytics
+            允许分析
           </Button>
         </div>
       </DialogContent>
@@ -198,9 +197,9 @@ export const AnalyticsConsentBanner: React.FC<AnalyticsConsentBannerProps> = ({
             <div className="flex items-start gap-3">
               <BarChart3 className="h-5 w-5 text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" />
               <div className="space-y-2 flex-1">
-                <p className="text-sm font-medium">Help improve opcode</p>
+                <p className="text-sm font-medium">帮助改进 opcode</p>
                 <p className="text-xs text-gray-600 dark:text-gray-400">
-                  We collect anonymous usage data to improve your experience. No personal data is collected.
+                  我们收集匿名使用数据来改善你的体验。不会收集任何个人数据。
                 </p>
                 <div className="flex gap-2 pt-1">
                   <Button
@@ -209,14 +208,14 @@ export const AnalyticsConsentBanner: React.FC<AnalyticsConsentBannerProps> = ({
                     onClick={handleDecline}
                     className="text-xs"
                   >
-                    No Thanks
+                    暂不需要
                   </Button>
                   <Button
                     size="sm"
                     onClick={handleAccept}
                     className="text-xs bg-purple-600 hover:bg-purple-700 text-white"
                   >
-                    Allow
+                    允许
                   </Button>
                 </div>
               </div>

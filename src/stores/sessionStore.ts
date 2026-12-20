@@ -56,7 +56,7 @@ const sessionStore: StateCreator<
         set({ projects, isLoadingProjects: false });
       } catch (error) {
         set({ 
-          error: error instanceof Error ? error.message : 'Failed to fetch projects',
+          error: error instanceof Error ? error.message : '获取项目列表失败',
           isLoadingProjects: false 
         });
       }
@@ -76,7 +76,7 @@ const sessionStore: StateCreator<
         }));
       } catch (error) {
         set({ 
-          error: error instanceof Error ? error.message : 'Failed to fetch sessions',
+          error: error instanceof Error ? error.message : '获取会话列表失败',
           isLoadingSessions: false 
         });
       }
@@ -115,7 +115,7 @@ const sessionStore: StateCreator<
         }));
       } catch (error) {
         set({ 
-          error: error instanceof Error ? error.message : 'Failed to fetch session output',
+          error: error instanceof Error ? error.message : '获取会话输出失败',
           isLoadingOutputs: false 
         });
       }
@@ -141,7 +141,7 @@ const sessionStore: StateCreator<
         }));
       } catch (error) {
         set({ 
-          error: error instanceof Error ? error.message : 'Failed to delete session'
+          error: error instanceof Error ? error.message : '删除会话失败'
         });
         throw error;
       }

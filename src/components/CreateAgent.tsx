@@ -58,12 +58,12 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
 
   const handleSave = async () => {
     if (!name.trim()) {
-      setError("Agent name is required");
+      setError("智能体名称不能为空");
       return;
     }
 
     if (!systemPrompt.trim()) {
-      setError("System prompt is required");
+      setError("系统提示词不能为空");
       return;
     }
 
@@ -93,10 +93,10 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
       onAgentCreated();
     } catch (err) {
       console.error("Failed to save agent:", err);
-      setError(isEditMode ? "Failed to update agent" : "Failed to create agent");
-      setToast({ 
-        message: isEditMode ? "Failed to update agent" : "Failed to create agent", 
-        type: "error" 
+      setError(isEditMode ? "更新智能体失败" : "创建智能体失败");
+      setToast({
+        message: isEditMode ? "更新智能体失败" : "创建智能体失败",
+        type: "error"
       });
     } finally {
       setSaving(false);
@@ -109,7 +109,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
          systemPrompt !== (agent?.system_prompt || "") ||
          defaultTask !== (agent?.default_task || "") ||
          model !== (agent?.model || "sonnet")) && 
-        !confirm("You have unsaved changes. Are you sure you want to leave?")) {
+        !confirm("你有未保存的更改，确定要离开吗？")) {
       return;
     }
     onBack();
@@ -136,17 +136,17 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                   size="icon"
                   onClick={handleBack}
                   className="h-9 w-9 -ml-2"
-                  title="Back to Agents"
+                  title="返回智能体列表"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
               </motion.div>
               <div>
                 <h1 className="text-heading-1">
-                  {isEditMode ? "Edit Agent" : "Create New Agent"}
+                  {isEditMode ? "编辑智能体" : "新建智能体"}
                 </h1>
                 <p className="mt-1 text-body-small text-muted-foreground">
-                  {isEditMode ? "Update your Claude Code agent configuration" : "Configure a new Claude Code agent"}
+                  {isEditMode ? "更新你的 Claude Code 智能体配置" : "配置一个新的 Claude Code 智能体"}
                 </p>
               </div>
             </div>
@@ -163,12 +163,12 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                 {saving ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
+                    保存中...
                   </>
                 ) : (
                   <>
                     <Save className="mr-2 h-4 w-4" />
-                    Save Agent
+                    保存智能体
                   </>
                 )}
               </Button>
@@ -196,23 +196,23 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
             {/* Basic Information */}
             <Card className="p-5">
               <div className="flex items-center gap-2 mb-4">
-                <h3 className="text-heading-4">Basic Information</h3>
+                <h3 className="text-heading-4">基本信息</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-caption text-muted-foreground">Agent Name</Label>
+                  <Label htmlFor="name" className="text-caption text-muted-foreground">智能体名称</Label>
                   <Input
                     id="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., Code Assistant"
+                    placeholder="例如：代码助手"
                     required
                     className="h-9"
                   />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label className="text-caption text-muted-foreground">Agent Icon</Label>
+                  <Label className="text-caption text-muted-foreground">智能体图标</Label>
                   <motion.div
                     whileTap={{ scale: 0.97 }}
                     transition={{ duration: 0.15 }}
@@ -237,7 +237,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
 
               {/* Model Selection */}
               <div className="space-y-2 mt-4">
-                <Label className="text-caption text-muted-foreground">Model</Label>
+                <Label className="text-caption text-muted-foreground">模型</Label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <motion.button
                     type="button"
@@ -258,7 +258,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                       )} />
                       <div className="text-left">
                         <div className="text-body-small font-medium">Claude 4 Sonnet</div>
-                        <div className="text-caption text-muted-foreground">Faster, efficient for most tasks</div>
+                        <div className="text-caption text-muted-foreground">更快，适合大多数任务的高效选择</div>
                       </div>
                     </div>
                   </motion.button>
@@ -282,7 +282,7 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
                       )} />
                       <div className="text-left">
                         <div className="text-body-small font-medium">Claude 4 Opus</div>
-                        <div className="text-caption text-muted-foreground">More capable, better for complex tasks</div>
+                        <div className="text-caption text-muted-foreground">能力更强，更适合复杂任务</div>
                       </div>
                     </div>
                   </motion.button>
@@ -292,19 +292,19 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
 
             {/* Configuration */}
             <Card className="p-5">
-              <h3 className="text-heading-4 mb-4">Configuration</h3>
+              <h3 className="text-heading-4 mb-4">配置</h3>
               <div className="space-y-2">
-                <Label htmlFor="default-task" className="text-caption text-muted-foreground">Default Task (Optional)</Label>
+                <Label htmlFor="default-task" className="text-caption text-muted-foreground">默认任务（可选）</Label>
                 <Input
                   id="default-task"
                   type="text"
-                  placeholder="e.g., Review this code for security issues"
+                  placeholder="例如：检查此代码的安全问题"
                   value={defaultTask}
                   onChange={(e) => setDefaultTask(e.target.value)}
                   className="h-9"
                 />
                 <p className="text-caption text-muted-foreground">
-                  This will be used as the default task placeholder when executing the agent
+                  执行智能体时将把它用作默认任务占位内容
                 </p>
               </div>
             </Card>
@@ -312,9 +312,9 @@ export const CreateAgent: React.FC<CreateAgentProps> = ({
             {/* System Prompt */}
             <Card className="p-5">
               <div className="mb-4">
-                <h3 className="text-heading-4 mb-1">System Prompt</h3>
+                <h3 className="text-heading-4 mb-1">系统提示词</h3>
                 <p className="text-caption text-muted-foreground">
-                  Define the behavior and capabilities of your Claude Code agent
+                  定义你的 Claude Code 智能体的行为和能力
                 </p>
               </div>
               <div className="rounded-md border border-border overflow-hidden" data-color-mode="dark">

@@ -131,7 +131,7 @@ export const StorageTab: React.FC = () => {
       }
     } catch (err) {
       console.error("Failed to load tables:", err);
-      setError("Failed to load tables");
+      setError("加载表失败");
     } finally {
       setLoading(false);
     }
@@ -156,7 +156,7 @@ export const StorageTab: React.FC = () => {
       setCurrentPage(page);
     } catch (err) {
       console.error("Failed to load table data:", err);
-      setError("Failed to load table data");
+      setError("加载表数据失败");
     } finally {
       setLoading(false);
     }
@@ -203,7 +203,7 @@ export const StorageTab: React.FC = () => {
       setEditingRow(null);
     } catch (err) {
       console.error("Failed to update row:", err);
-      setError("Failed to update row");
+      setError("更新行失败");
     } finally {
       setLoading(false);
     }
@@ -223,7 +223,7 @@ export const StorageTab: React.FC = () => {
       setDeletingRow(null);
     } catch (err) {
       console.error("Failed to delete row:", err);
-      setError("Failed to delete row");
+      setError("删除行失败");
     } finally {
       setLoading(false);
     }
@@ -242,7 +242,7 @@ export const StorageTab: React.FC = () => {
       setNewRow(null);
     } catch (err) {
       console.error("Failed to insert row:", err);
-      setError("Failed to insert row");
+      setError("插入行失败");
     } finally {
       setLoading(false);
     }
@@ -267,7 +267,7 @@ export const StorageTab: React.FC = () => {
       }
     } catch (err) {
       console.error("Failed to execute SQL:", err);
-      setSqlError(err instanceof Error ? err.message : "Failed to execute SQL");
+      setSqlError(err instanceof Error ? err.message : "执行 SQL 失败");
     } finally {
       setLoading(false);
     }
@@ -285,14 +285,14 @@ export const StorageTab: React.FC = () => {
       setTableData(null);
       setShowResetConfirm(false);
       setToast({
-        message: "Database Reset Complete: The database has been restored to its default state with empty tables (agents, agent_runs, app_settings).",
+        message: "数据库重置完成：数据库已恢复到默认状态，所有表（agents、agent_runs、app_settings）均为空。",
         type: "success",
       });
     } catch (err) {
       console.error("Failed to reset database:", err);
-      setError("Failed to reset database");
+      setError("重置数据库失败");
       setToast({
-        message: "Reset Failed: Failed to reset the database. Please try again.",
+        message: "重置失败：重置数据库失败。请重试。",
         type: "error",
       });
     } finally {
@@ -335,7 +335,7 @@ export const StorageTab: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Database className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-semibold">Database Storage</h3>
+              <h3 className="text-sm font-semibold">数据库存储</h3>
             </div>
             <div className="flex items-center gap-2">
               <Button
@@ -345,7 +345,7 @@ export const StorageTab: React.FC = () => {
                 className="gap-2 h-8 text-xs"
               >
                 <Terminal className="h-3 w-3" />
-                SQL Query
+                SQL 查询
               </Button>
               <Button
                 variant="destructive"
@@ -354,7 +354,7 @@ export const StorageTab: React.FC = () => {
                 className="gap-2 h-8 text-xs"
               >
                 <RefreshCw className="h-3 w-3" />
-                Reset DB
+                重置数据库
               </Button>
             </div>
           </div>
@@ -363,7 +363,7 @@ export const StorageTab: React.FC = () => {
           <div className="flex items-center gap-3">
             <Select value={selectedTable} onValueChange={setSelectedTable}>
               <SelectTrigger className="w-[200px] h-8 text-xs">
-                <SelectValue placeholder="Select a table">
+                <SelectValue placeholder="选择一个表">
                   {selectedTable && (
                     <div className="flex items-center gap-2">
                       <Table className="h-3 w-3" />
@@ -378,7 +378,7 @@ export const StorageTab: React.FC = () => {
                     <div className="flex items-center justify-between w-full">
                       <span>{table.name}</span>
                       <span className="text-[10px] text-muted-foreground ml-2">
-                        {table.row_count} rows
+                        {table.row_count} 行
                       </span>
                     </div>
                   </SelectItem>
@@ -389,7 +389,7 @@ export const StorageTab: React.FC = () => {
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-3 w-3 text-muted-foreground" />
               <Input
-                placeholder="Search in table..."
+                placeholder="在表中搜索..."
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 className="pl-8 h-8 text-xs"
@@ -404,7 +404,7 @@ export const StorageTab: React.FC = () => {
                 className="gap-2 h-8 text-xs"
               >
                 <Plus className="h-3 w-3" />
-                New Row
+                新建行
               </Button>
             )}
           </div>
@@ -435,7 +435,7 @@ export const StorageTab: React.FC = () => {
                     </th>
                   ))}
                   <th className="px-3 py-2 text-right text-xs font-medium text-muted-foreground">
-                    Actions
+                    操作
                   </th>
                 </tr>
               </thead>
@@ -518,9 +518,9 @@ export const StorageTab: React.FC = () => {
           {tableData.total_pages > 1 && (
             <div className="flex items-center justify-between p-3 border-t">
               <div className="text-xs text-muted-foreground">
-                Showing {(currentPage - 1) * pageSize + 1} to{" "}
-                {Math.min(currentPage * pageSize, tableData.total_rows)} of{" "}
-                {tableData.total_rows} rows
+                显示第 {(currentPage - 1) * pageSize + 1} -{" "}
+                {Math.min(currentPage * pageSize, tableData.total_rows)} 行，共{" "}
+                {tableData.total_rows} 行
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -531,10 +531,10 @@ export const StorageTab: React.FC = () => {
                   className="h-7 text-xs"
                 >
                   <ChevronLeft className="h-3 w-3" />
-                  Previous
+                  上一页
                 </Button>
                 <div className="text-xs">
-                  Page {currentPage} of {tableData.total_pages}
+                  第 {currentPage} / {tableData.total_pages} 页
                 </div>
                 <Button
                   variant="outline"
@@ -543,7 +543,7 @@ export const StorageTab: React.FC = () => {
                   disabled={currentPage === tableData.total_pages}
                   className="h-7 text-xs"
                 >
-                  Next
+                  下一页
                   <ChevronRight className="h-3 w-3" />
                 </Button>
               </div>
@@ -573,9 +573,9 @@ export const StorageTab: React.FC = () => {
       <Dialog open={!!editingRow} onOpenChange={() => setEditingRow(null)}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Edit Row</DialogTitle>
+            <DialogTitle>编辑行</DialogTitle>
             <DialogDescription>
-              Update the values for this row in the {selectedTable} table.
+              更新 {selectedTable} 表中此行的值。
             </DialogDescription>
           </DialogHeader>
           {editingRow && tableData && (
@@ -586,7 +586,7 @@ export const StorageTab: React.FC = () => {
                     {column.name}
                     {column.pk && (
                       <span className="text-xs text-muted-foreground ml-2">
-                        (Primary Key)
+                        （主键）
                       </span>
                     )}
                   </Label>
@@ -620,9 +620,9 @@ export const StorageTab: React.FC = () => {
                     />
                   )}
                   <p className="text-xs text-muted-foreground">
-                    Type: {column.type_name}
+                    类型：{column.type_name}
                     {column.notnull && ", NOT NULL"}
-                    {column.dflt_value && `, Default: ${column.dflt_value}`}
+                    {column.dflt_value && `，默认值：${column.dflt_value}`}
                   </p>
                 </div>
               ))}
@@ -630,7 +630,7 @@ export const StorageTab: React.FC = () => {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditingRow(null)}>
-              Cancel
+              取消
             </Button>
             <Button
               onClick={() => handleUpdateRow(editingRow!)}
@@ -639,7 +639,7 @@ export const StorageTab: React.FC = () => {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Update"
+                "更新"
               )}
             </Button>
           </DialogFooter>
@@ -650,9 +650,9 @@ export const StorageTab: React.FC = () => {
       <Dialog open={!!newRow} onOpenChange={() => setNewRow(null)}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>New Row</DialogTitle>
+            <DialogTitle>新建行</DialogTitle>
             <DialogDescription>
-              Add a new row to the {selectedTable} table.
+              向 {selectedTable} 表添加新行。
             </DialogDescription>
           </DialogHeader>
           {newRow && tableData && (
@@ -663,7 +663,7 @@ export const StorageTab: React.FC = () => {
                     {column.name}
                     {column.notnull && (
                       <span className="text-xs text-destructive ml-2">
-                        (Required)
+                        （必填）
                       </span>
                     )}
                   </Label>
@@ -695,8 +695,8 @@ export const StorageTab: React.FC = () => {
                     />
                   )}
                   <p className="text-xs text-muted-foreground">
-                    Type: {column.type_name}
-                    {column.dflt_value && `, Default: ${column.dflt_value}`}
+                    类型：{column.type_name}
+                    {column.dflt_value && `，默认值：${column.dflt_value}`}
                   </p>
                 </div>
               ))}
@@ -704,7 +704,7 @@ export const StorageTab: React.FC = () => {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setNewRow(null)}>
-              Cancel
+              取消
             </Button>
             <Button
               onClick={() => handleInsertRow(newRow!)}
@@ -713,7 +713,7 @@ export const StorageTab: React.FC = () => {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Insert"
+                "插入"
               )}
             </Button>
           </DialogFooter>
@@ -724,10 +724,9 @@ export const StorageTab: React.FC = () => {
       <Dialog open={!!deletingRow} onOpenChange={() => setDeletingRow(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Row</DialogTitle>
+            <DialogTitle>删除行</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this row? This action cannot be
-              undone.
+              确定要删除此行吗？此操作无法撤销。
             </DialogDescription>
           </DialogHeader>
           {deletingRow && (
@@ -750,7 +749,7 @@ export const StorageTab: React.FC = () => {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeletingRow(null)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="destructive"
@@ -760,7 +759,7 @@ export const StorageTab: React.FC = () => {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Delete"
+                "删除"
               )}
             </Button>
           </DialogFooter>
@@ -771,18 +770,16 @@ export const StorageTab: React.FC = () => {
       <Dialog open={showResetConfirm} onOpenChange={setShowResetConfirm}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reset Database</DialogTitle>
+            <DialogTitle>重置数据库</DialogTitle>
             <DialogDescription>
-              This will delete all data and recreate the database with its default structure 
-              (empty tables for agents, agent_runs, and app_settings). The database will be 
-              restored to the same state as when you first installed the app. This action 
-              cannot be undone.
+              这将删除所有数据，并以默认结构重建数据库（agents、agent_runs、app_settings
+              为空表）。数据库将恢复到首次安装应用时的状态。此操作无法撤销。
             </DialogDescription>
           </DialogHeader>
           <div className="flex items-center gap-3 p-4 rounded-md bg-destructive/10 text-destructive">
             <AlertTriangle className="h-5 w-5" />
             <span className="text-sm font-medium">
-              All your agents, runs, and settings will be permanently deleted!
+              你的所有智能体、运行记录和设置都将被永久删除！
             </span>
           </div>
           <DialogFooter>
@@ -790,7 +787,7 @@ export const StorageTab: React.FC = () => {
               variant="outline"
               onClick={() => setShowResetConfirm(false)}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="destructive"
@@ -800,7 +797,7 @@ export const StorageTab: React.FC = () => {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Reset Database"
+                "重置数据库"
               )}
             </Button>
           </DialogFooter>
@@ -811,14 +808,14 @@ export const StorageTab: React.FC = () => {
       <Dialog open={showSqlEditor} onOpenChange={setShowSqlEditor}>
         <DialogContent className="max-w-4xl max-h-[80vh]">
           <DialogHeader>
-            <DialogTitle>SQL Query Editor</DialogTitle>
+            <DialogTitle>SQL 查询编辑器</DialogTitle>
             <DialogDescription>
-              Execute raw SQL queries on the database. Use with caution.
+              在数据库上执行原始 SQL 查询。请谨慎操作。
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="sql-query">SQL Query</Label>
+              <Label htmlFor="sql-query">SQL 查询</Label>
               <Textarea
                 id="sql-query"
                 value={sqlQuery}
@@ -843,11 +840,10 @@ export const StorageTab: React.FC = () => {
                   <div className="p-3 rounded-md bg-green-500/10 text-green-600 dark:text-green-400 text-sm">
                     <div className="flex items-center gap-2">
                       <Check className="h-4 w-4" />
-                      Query executed successfully. {sqlResult.rows_affected} rows
-                      affected.
+                      查询执行成功。已影响 {sqlResult.rows_affected} 行。
                       {sqlResult.last_insert_rowid && (
                         <span>
-                          Last insert ID: {sqlResult.last_insert_rowid}
+                          最后插入 ID：{sqlResult.last_insert_rowid}
                         </span>
                       )}
                     </div>
@@ -925,7 +921,7 @@ export const StorageTab: React.FC = () => {
                 setSqlError(null);
               }}
             >
-              Close
+              关闭
             </Button>
             <Button
               onClick={handleExecuteSql}
@@ -934,7 +930,7 @@ export const StorageTab: React.FC = () => {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                "Execute"
+                "执行"
               )}
             </Button>
           </DialogFooter>
